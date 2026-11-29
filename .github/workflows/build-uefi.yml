@@ -114,6 +114,7 @@ jobs:
           git push origin "HEAD:${PREBUILT_ROOT_BRANCH}"
 
       - name: Upload artifacts
+        if: always()
         uses: actions/upload-artifact@v6
         with:
           name: edk2-gunyah-${{ matrix.build_type }}-${{ matrix.pci_mode }}
